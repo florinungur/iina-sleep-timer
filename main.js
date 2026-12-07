@@ -51,7 +51,7 @@ function cancel() {
 
 function askMinutes() {
   const minutes = Number(utils.prompt("Pause after how many minutes?"));
-  if (minutes > 0) start(minutes);
+  if (Number.isFinite(minutes) && minutes > 0) start(minutes);
 }
 
 // IINA rebuilds the Plugin menu from these items each time it opens.

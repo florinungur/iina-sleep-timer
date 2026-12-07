@@ -84,7 +84,7 @@ assert.strictEqual(cancelItem(s).enabled, false);
 assert.strictEqual(s.timers.size, 0);
 
 // bad input sets nothing
-for (const bad of [null, undefined, "", "abc", "0", "-5"]) {
+for (const bad of [null, undefined, "", "abc", "0", "-5", "Infinity"]) {
   s = makeContext([bad]);
   find(s, "Custom…").action();
   assert.strictEqual(cancelItem(s).enabled, false, String(bad));
