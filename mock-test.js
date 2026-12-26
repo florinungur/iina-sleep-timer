@@ -53,6 +53,7 @@ assert.deepStrictEqual(sub(s).map((i) => i.title),
 // preset then cancel
 find(s, "15 minutes").action();
 assert.strictEqual(find(s, "15 minutes").selected, true);
+assert.strictEqual(find(s, "Custom…").selected, false);
 assert.strictEqual(cancelItem(s).enabled, true);
 cancelItem(s).action();
 assert.ok(sub(s).every((i) => !i.selected));
