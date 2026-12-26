@@ -1,26 +1,20 @@
 // @ts-check
-// Pauses the player after a chosen number of minutes, counted in wall-clock time.
+// Pauses the player after a chosen number of wall-clock minutes.
 const { core, event, menu, utils, console } = iina;
 
 const PRESETS = [15, 30, 45, 60, 90];
 
-/**
- * The running countdown, or null.
- * @type {{ minutes: number, id: string } | null}
- */
+/** @type {{ minutes: number, id: string } | null} */
 let timer = null;
 
-/**
- * What firing does.
- * @param {number} minutes
- */
+/** @param {number} minutes */
 function fire(minutes) {
   core.pause();
   changed(`Sleep timer fired after ${minutes} min`);
 }
 
 /**
- * Every state change ends here, so anything that reports the state hooks in at one place.
+ * Every state change ends here.
  * @param {string} message
  */
 function changed(message) {

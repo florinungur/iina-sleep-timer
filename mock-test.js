@@ -1,4 +1,4 @@
-// Runs main.js against a mock of the IINA plugin API it calls: node mock-test.js main.js
+// Runs main.js against a mock of the IINA plugin API it calls.
 const fs = require("fs");
 const vm = require("vm");
 const assert = require("assert");
