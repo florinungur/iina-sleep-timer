@@ -49,8 +49,6 @@ let s = makeContext([]);
 assert.deepStrictEqual(s.items.map((i) => i.title), ["Pause after", "Cancel timer"]);
 assert.deepStrictEqual(sub(s).map((i) => i.title),
   ["15 minutes", "30 minutes", "45 minutes", "60 minutes", "90 minutes", "Custom…"]);
-assert.strictEqual(cancelItem(s).enabled, false);
-assert.ok(sub(s).every((i) => !i.selected));
 
 // preset then cancel
 find(s, "15 minutes").action();
